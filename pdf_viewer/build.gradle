@@ -3,7 +3,7 @@ apply plugin: 'maven-publish'
 
 android {
 
-    namespace 'com.pdfviewer'
+    namespace 'com.shockwave.pdfium'
     defaultConfig {
         minSdkVersion 24
         targetSdkVersion 36
@@ -12,6 +12,22 @@ android {
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
 
     }
+
+
+
+    externalNativeBuild {
+        ndkBuild {
+            path 'src/main/jni/Android.mk'
+        }
+    }
+
+    sourceSets {
+        main {
+            jni.srcDirs = []
+            jniLibs.srcDir 'src/main/libs'
+        }
+    }
+
 
     buildTypes {
         release {
@@ -27,8 +43,6 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
-    //implementation 'com.github.barteksc:pdfium-android:1.9.0'
-    implementation 'com.github.marain87:PdfiumAndroid:1.9.7'
 }
 
 android {
@@ -41,8 +55,8 @@ publishing {
     publications {
         release(MavenPublication) {
             groupId = 'com.github.mobarokOP'
-            artifactId = 'PdfViewer'
-            version = '1.0.1'
+            artifactId = 'Pdfium'
+            version = '1.0.0'
 
             afterEvaluate {
                 from components.release
